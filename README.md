@@ -23,6 +23,13 @@ The video pipeline is:
 3. MediaMTX exposes the stream as WebRTC through WHEP.
 4. A small FastAPI web page plays the WebRTC stream in the browser.
 
+## Why This Stack?
+
+- **GStreamer**: Captures the USB webcam feed and encodes it into H.264 using a flexible pipeline that runs well on Raspberry Pi.
+- **MediaMTX**: Acts as a lightweight local media server that receives the RTSP stream and exposes it through WebRTC/WHEP.
+- **WebRTC/WHEP**: Provides low-latency browser playback without requiring a custom native app.
+- **FastAPI**: Serves a minimal web viewer and keeps the browser-facing part simple to run and customize.
+
 ## Project Structure
 
 ```text
