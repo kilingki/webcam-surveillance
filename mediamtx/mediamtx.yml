@@ -1,0 +1,21 @@
+# mediamtx.yml
+# 목적: RTSP publish(cam1) -> MediaMTX -> HLS(m3u8) 를 브라우저/플레이어에서 안정적으로 재생
+
+logLevel: info
+
+# RTSP 서버
+rtsp: yes
+rtspAddress: :8554
+
+# HLS는 이제 필요 없음 (완전히 끄는 게 깔끔)
+hls: no
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcEncryption: no #yes
+#webrtcAllowOrigin: "*"
+
+# cam1 경로를 명시적으로 열어둠 (publisher가 올리는 스트림)
+paths:
+  cam1:
+    source: publisher

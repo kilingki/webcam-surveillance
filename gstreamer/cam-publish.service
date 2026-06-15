@@ -1,0 +1,13 @@
+[Unit]
+Description=Cam1 RTSP Publisher (GStreamer)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash -lc '/path/to/webcam_surveillance/gstreamer/run_rtsp.sh'
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
